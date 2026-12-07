@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NO fun mods · Patch notes</title>
+<meta name="description" content="18 client-side Valheim mods. Each one removes one thing you were enjoying suffering.">
+<link rel="icon" href="assets/icons/safe-refinement.png">
+<style>
+  :root {
+    --paper: #f6f3ec;
+    --ink: #1b1a17;
+    --muted: #5c574d;
+    --rule: #c9c1b0;
+    --strike: #c8321f;
+    --link: #1f4fa3;
+    --mono: ui-monospace, "SF Mono", "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); color: var(--ink); }
+  body { margin: 0; font: 17px/1.5 var(--sans); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* Both languages sit in one cell, so switching never moves the page. */
+  .pair { display: inline-grid; }
+  .pair > span { grid-area: 1 / 1; }
+  [data-lang="en"] .pair > .es, [data-lang="es"] .pair > .en { visibility: hidden; }
+  p > .pair, h1 > .pair { display: grid; }
+
+  header.top { position: relative; overflow: hidden; padding: 26px 0 30px; }
+  header.top .wrap { position: relative; z-index: 1; }
+  .hero-art { position: absolute; right: 0; top: 64px; bottom: 0; pointer-events: none; }
+  .hero-art img { display: block; height: 100%; width: auto; }
+  .bar { display: flex; justify-content: space-between; align-items: center; gap: 16px;
+         font: 600 14px/1 var(--sans); color: var(--muted); }
+  .switch { display: inline-flex; flex: none; border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; }
+  .switch button { font: inherit; color: var(--ink); background: transparent; border: 0;
+                   padding: 8px 12px; min-width: 44px; min-height: 36px; cursor: pointer; }
+  .switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .switch button:focus-visible, a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1 { font: 800 clamp(40px, 8vw, 72px)/0.98 var(--sans); letter-spacing: -0.03em; margin: 30px 0 18px; }
+  h1 .fun { position: relative; white-space: nowrap; }
+  h1 .fun::after { content: ""; position: absolute; left: -2%; right: -2%; top: 52%; height: .11em;
+                   background: var(--strike); transform: rotate(-2deg); }
+  h1 .m { display: none; }
+  .lede { font-size: 19px; max-width: 32rem; margin: 0; text-wrap: pretty; }
+  .meta { display: block; font-size: 15px; color: var(--muted); margin-top: 12px; }
+
+  main { padding: 0 0 54px; }
+  section:first-child { margin-top: 0; }
+  section { margin-top: 34px; border-top: 2px solid var(--ink); }
+  h2 { font: 700 16px/1.2 var(--sans); color: var(--ink); margin: 0; padding: 12px 0 2px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 40px 1fr 230px; gap: 6px 18px; align-items: start;
+       padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  li:last-child { border-bottom: 0; }
+  li img { width: 40px; height: 40px; border-radius: 5px; grid-row: span 2; margin-top: 1px; }
+  .gone { font: 500 17px/1.4 var(--mono); text-decoration: none; text-wrap: balance; }
+  .gone .t { background: linear-gradient(var(--strike), var(--strike)) no-repeat 0 56% / 100% 3px;
+             padding: 0 3px; margin: 0 -3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .what { color: var(--muted); font-size: 15.5px; grid-column: 2; margin: 0; }
+  .mod { grid-column: 3; grid-row: 1; font-weight: 700; font-size: 17px; line-height: 1.4; color: var(--link);
+         text-decoration: none; justify-self: start; padding: 4px 0; margin: -4px 0; }
+  .mod:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  footer { border-top: 2px solid var(--ink); padding: 22px 0 48px; font-size: 15px; color: var(--muted); }
+  footer p { margin: 0 0 8px; text-wrap: pretty; }
+  footer a { color: var(--link); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .gone .t { background-size: 0% 3px; transition: background-size .45s ease-out; }
+    .js li.seen .gone .t { background-size: 100% 3px; }
+  }
+  @media (min-width: 901px) and (max-width: 1140px) {
+    .hero-art { top: auto; height: 250px; }
+  }
+  @media (max-width: 900px) {
+    header.top { padding-bottom: 0; }
+    .hero-art { position: static; height: auto; margin: 18px 0 10px; }
+    .hero-art img { width: auto; height: 220px; margin-left: auto; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 18px; }
+    h1 .m { display: inline; }
+    .hero-art img { height: 200px; }
+    li { grid-template-columns: 28px 1fr; gap: 6px 10px; padding: 14px 0; align-items: center; }
+    .gone { grid-column: 1 / -1; grid-row: 1; font-size: 14px; }
+    li img { width: 28px; height: 28px; grid-row: 2; grid-column: 1; margin: 0; }
+    .mod { grid-column: 2; grid-row: 2; }
+    .what { grid-column: 1 / -1; grid-row: 3; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <span class="pair"><span class="en">Patch notes</span><span class="es">Notas del parche</span></span>
+      <div class="switch" role="group" aria-label="Language / Idioma">
+        <button type="button" data-set="en" aria-pressed="true">EN</button>
+        <button type="button" data-set="es" aria-pressed="false">ES</button>
+      </div>
+    </div>
+    <h1><span class="pair"><span class="en">Valheim:<br><span class="fun">fun</span><br class="m"> removed.</span><span class="es">Valheim:<br><span class="fun">diversión</span><br class="m"> eliminada.</span></span></h1>
+    <p class="lede"><span class="pair"><span class="en">18 mods. Each one takes away something you were enjoying suffering.<span class="meta">Every mod runs only in your game. Nothing to install on the server.</span></span><span class="es">18 mods. Cada uno te quita algo que disfrutabas sufrir.<span class="meta">Cada mod corre solo en tu juego. Nada que instalar en el servidor.</span></span></span></p>
+  </div>
+  <div class="hero-art" aria-hidden="true"><img src="assets/hero.webp" alt="" width="1132" height="724"></div>
+</header>
+
+<main class="wrap" id="notes"></main>
+
+<footer>
+  <div class="wrap">
+    <p><span class="pair"><span class="en">Needs <a href="https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/">BepInExPack Valheim</a>. Each repo says how to install the mod and what it is based on or inspired by.</span><span class="es">Necesitas <a href="https://thunderstore.io/c/valheim/p/denikson/BepInExPack_Valheim/">BepInExPack Valheim</a>. Cada repo explica cómo instalar el mod y en qué se basa o inspira.</span></span></p>
+    <p><span class="pair"><span class="en">Made by <a href="https://github.com/rkmax">rkmax</a>. Fan-made, not affiliated with Iron Gate or Coffee Stain.</span><span class="es">Hecho por <a href="https://github.com/rkmax">rkmax</a>. Hecho por fans, sin relación con Iron Gate ni Coffee Stain.</span></span></p>
+  </div>
+</footer>
+
+<script>
+const GH = "https://github.com/rkmax/valheim-";
+const SECTIONS = [
+  { en: "Combat", es: "Combate", mods: [
+    ["ballistic-lock", "BallisticLock", "Missing the troll with your last arrow", "Fallar al troll con tu última flecha",
+      "Lock-on aim for bows, spears, bombs and staffs.", "Fijación de blanco para arcos, lanzas, bombas y bastones."],
+    ["combat-cues", "CombatCues", "Rolling half a second too late", "Rodar medio segundo tarde",
+      "An icon tells you when to parry or roll.", "Un ícono te avisa cuándo bloquear o rodar."],
+    ["steady-bars", "SteadyBars", "Guessing how much stamina is left", "Adivinar cuánta estamina te queda",
+      "Stamina and eitr bars always on screen, next to health.", "Barras de estamina y eitr siempre visibles, junto a la vida."],
+  ]},
+  { en: "Exploring", es: "Exploración", mods: [
+    ["resource-pins", "ResourcePins", "Forgetting where the copper was", "Olvidar dónde estaba el cobre",
+      "Pins ore, berries and dungeons on your map as you explore.", "Marca en tu mapa menas, bayas y mazmorras mientras exploras."],
+    ["creature-radar", "CreatureRadar", "Searching the plains for that one Lox herd", "Buscar la manada de Lox por toda la llanura",
+      "Creatures on your minimap and a list of the closest ones.", "Criaturas en tu minimapa y una lista de las más cercanas."],
+    ["route-lines", "RouteLines", "Following a route by guessing between pins", "Seguir una ruta adivinando entre pines",
+      "Draws routes as lines on your map, sent by other mods.", "Dibuja rutas como líneas en tu mapa, enviadas por otros mods."],
+    ["biome-variants", "BiomeVariants", "Never knowing you are in a biome variant", "No saber nunca que estás en una variante de bioma",
+      "Names the variant under your minimap, with a banner the first time.", "Nombra la variante bajo tu minimapa, con un aviso la primera vez."],
+    ["day-clock", "DayClock", "Night catching you far from the portal", "Que la noche te pille lejos del portal",
+      "A day/night clock with the time left until dark.", "Un reloj de día y noche con el tiempo que falta para que oscurezca."],
+  ]},
+  { en: "Base and farm", es: "Base y granja", mods: [
+    ["base-coverage", "BaseCoverage", "Wondering how that Greydwarf got inside", "Preguntarte cómo entró ese Greydwarf",
+      "Shows where monsters can't spawn and how far your workbenches reach.", "Muestra dónde no aparecen monstruos y hasta dónde llegan tus mesas."],
+    ["cover-rays", "CoverRays", "Rebuilding the fermenter roof four times", "Rehacer el techo del fermentador cuatro veces",
+      "Shows what the game checks on fires, beds, fermenters and more.", "Muestra lo que el juego revisa en fuegos, camas, fermentadores y más."],
+    ["precise-drop", "PreciseDrop", "Throwing raspberries the boar never eats", "Tirar frambuesas que el jabalí nunca se come",
+      "Drop items exactly where your crosshair points.", "Suelta objetos justo donde apuntas."],
+  ]},
+  { en: "Loot and progress", es: "Botín y progreso", mods: [
+    ["safe-refinement", "SafeRefinement", "Watching the Forge eat your best sword", "Ver a la Forja tragarse tu mejor espada",
+      "A failed refinement keeps your item at its level.", "Un refinado fallido deja tu objeto en su nivel."],
+    ["drop-counter", "DropCounter", "Hoping the next kill drops the trophy", "Rezar para que la próxima muerte suelte el trofeo",
+      "Shows the hidden countdown behind rare drops.", "Muestra la cuenta regresiva oculta de los drops raros."],
+    ["skill-gain", "SkillGain", "Grinding Blood Magic for a week", "Subir Magia de sangre durante una semana",
+      "An XP multiplier for each skill.", "Un multiplicador de experiencia para cada habilidad."],
+    ["modded-achievements", "ModdedAchievements", "Losing your achievements for using mods", "Perder tus logros por usar mods",
+      "Mods no longer turn off Steam achievements.", "Los mods ya no apagan los logros de Steam."],
+  ]},
+  { en: "Summons", es: "Invocaciones", mods: [
+    ["skeleton-pick", "SkeletonPick", "Getting an archer when you wanted a sword", "Que te salga un arquero cuando querías espada",
+      "Choose the weapons of your Dead Raiser skeletons.", "Elige las armas de tus esqueletos del Dead Raiser."],
+    ["spirit-pick", "SpiritPick", "Getting another boar instead of the bear", "Que te salga otro jabalí en vez del oso",
+      "Choose which animal the Spirit Caller summons.", "Elige qué animal invoca el Spirit Caller."],
+  ]},
+  { en: "Company", es: "Compañía", mods: [
+    ["mcp", "ValheimMCP", "Doing the boring parts yourself", "Hacer tú mismo lo aburrido",
+      "Ask an AI assistant to do the repetitive chores (planting, hauling, filling chests) and just play the fun part.",
+      "Pídele a un asistente de IA lo repetitivo (plantar, acarrear, llenar cofres) y juega solo lo divertido."],
+  ]},
+];
+
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const pair = (en, es) => `<span class="pair"><span class="en">${en}</span><span class="es">${es}</span></span>`;
+const struck = (en, es) => `<span class="pair"><span class="en"><span class="t">${en}</span></span><span class="es"><span class="t">${es}</span></span></span>`;
+const main = document.getElementById("notes");
+for (const s of SECTIONS) {
+  const sec = el("section");
+  sec.append(el("h2", null, pair(s.en, s.es)));
+  const ul = el("ul");
+  for (const [slug, name, funEn, funEs, whatEn, whatEs] of s.mods) {
+    const li = el("li");
+    const img = el("img"); img.src = `assets/icons/${slug}.png`; img.alt = ""; img.width = 40; img.height = 40;
+    const gone = el("del", "gone", struck(funEn, funEs));
+    const a = el("a", "mod", `${name} →`);
+    a.href = GH + slug;
+    li.append(img, gone, el("p", "what", pair(whatEn, whatEs)), a);
+    ul.append(li);
+  }
+  sec.append(ul);
+  main.append(sec);
+}
+
+const root = document.documentElement;
+function setLang(l) {
+  root.lang = l; root.dataset.lang = l;
+  document.querySelectorAll(".switch button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.set === l)));
+  document.title = l === "es" ? "Mods SIN diversión · Notas del parche" : "NO fun mods · Patch notes";
+  try { localStorage.setItem("lang", l); } catch (_) {}
+}
+document.querySelectorAll(".switch button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.set)));
+let saved = null; try { saved = localStorage.getItem("lang"); } catch (_) {}
+setLang(saved || ((navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en"));
+
+root.classList.add("js");
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); }
+}), { threshold: 0.6 }) : null;
+document.querySelectorAll("li").forEach(li => io ? io.observe(li) : li.classList.add("seen"));
+</script>
+</body>
+</html>
